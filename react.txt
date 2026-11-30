@@ -85,3 +85,6 @@ useEffect(()=>{
 * No dependancy array -> works on every render
 * Empty Array -> works only on initial render
 * Array have state -> works whenever state updates
+
+
+Centralized Error Handling
