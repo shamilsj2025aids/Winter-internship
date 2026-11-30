@@ -1,22 +1,8 @@
 require('dotenv').config();
 
-const express = require('express');
 const mongoose = require('mongoose');
-const helmet = require('helmet');
-const app = express();
-const errorHandler = require('./middleware/errorMiddleware');
-const taskRoutes = require('./routes/taskRoutes');
-
-// Middleware
-app.use(express.json());
-app.use(helmet());
+const app = require('./app');
 const port = process.env.PORT || 3000;
-
-app.get('/api', (req, res) => {
-  res.send('Get api working');
-});
-app.use('/api/tasks', taskRoutes);
-app.use(errorHandler);
 
 async function connectDB() {
   const mongoUri = process.env.MONGODB_URI;
@@ -26,7 +12,7 @@ async function connectDB() {
   }
 
   await mongoose.connect(mongoUri);
-  console.log('MongoDb connected successfully');
+  console.log('MongoDB connected successfully');
 }
 
 async function startServer() {
