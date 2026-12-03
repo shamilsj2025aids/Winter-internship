@@ -6,10 +6,12 @@ const helmet = require('helmet');
 const errorHandler = require('./middleware/errorMiddleware');
 const taskRoutes = require('./routes/taskRoutes');
 const userRoutes = require('./routes/userRoutes');
+const uploadRoutes = require('./routes/uploadRoutes');
+const aiRoutes = require('./routes/aiRoutes');
 
 const app = express();
 const allowedOrigins = new Set(
-  (process.env.CORS_ORIGIN || 'http://localhost:5173')
+  (process.env.CORS_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
@@ -36,6 +38,8 @@ app.get('/api', (req, res) => {
 });
 app.use('/api/tasks', taskRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/upload', uploadRoutes);
+app.use('/api/ai', aiRoutes);
 
 app.use((req, res, next) => {
   const error = new Error('Route not found');

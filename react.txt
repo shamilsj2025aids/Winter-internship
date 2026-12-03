@@ -88,3 +88,13 @@ useEffect(()=>{
 
 
 Centralized Error Handling
+
+
+
+AUTHENTICATION:
+
+bcript.js
+-> Password hashing library
+-> Hash Function: (Password, Number of Rounds [8<=h(x)<=12])
+->hash() -> during registration it will hash the plain password
+->compare() -> during login it will hash compare with the existing hashed password

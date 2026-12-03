@@ -1,35 +1,51 @@
-import { useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Register from '../hooks/Register.jsx'
-import Products from '../pages/Products.jsx'
 import { Users } from '../hooks/Users.jsx'
+import About from '../pages/About.jsx'
+import AIChat from '../pages/AIChat.jsx'
+import Contact from '../pages/Contact.jsx'
+import Home from '../pages/Home.jsx'
+import ProductDetails from '../pages/ProductDetails.jsx'
+import Produts from '../pages/Produts.jsx'
+import Service from '../pages/Service.jsx'
 import Navbar from './components/ui/Navbar.jsx'
 import './App.css'
 
+function RegisterPage() {
+  return (
+    <>
+      <Register />
+      <Users />
+    </>
+  )
+}
+
+function NotFound() {
+  return (
+    <section className="content-page">
+      <h1>Page not found</h1>
+      <p>The page you requested does not exist.</p>
+    </section>
+  )
+}
+
 function App() {
-  const [path, setPath] = useState(() => window.location.pathname)
-  const productMatch = path.match(/^\/products\/(\d+)\/?$/)
-  const isProductsPage = path === '/products' || Boolean(productMatch)
-  const pagePath = isProductsPage ? '/products' : '/register'
-
-  useEffect(() => {
-    const handlePopState = () => setPath(window.location.pathname)
-    window.addEventListener('popstate', handlePopState)
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [])
-
-  function navigate(event, nextPath) {
-    event.preventDefault()
-    window.history.pushState({}, '', nextPath)
-    setPath(nextPath)
-  }
-
   return (
     <div className="simple-app">
-      <Navbar activePath={pagePath} onNavigate={navigate} />
+      <Navbar />
       <main className="simple-content">
-        {isProductsPage
-          ? <Products key={path} productId={productMatch ? productMatch[1] : null} onNavigate={navigate} />
-          : <><Register /><Users /></>}
+        <Routes>
+          <Route path="/" Component={Home} />
+          <Route path="/about" Component={About} />
+          <Route path="/service" Component={Service} />
+          <Route path="/contact" Component={Contact} />
+          <Route path="/register" Component={RegisterPage} />
+          <Route path="/products" Component={Produts} />
+          <Route path="/products/:id" Component={ProductDetails} />
+          <Route path="/productDetails/:id" Component={ProductDetails} />
+          <Route path="/ai" Component={AIChat} />
+          <Route path="*" Component={NotFound} />
+        </Routes>
       </main>
     </div>
   )

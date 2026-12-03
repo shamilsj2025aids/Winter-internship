@@ -1,22 +1,29 @@
+import { NavLink } from 'react-router-dom'
+
 const links = [
-  { label: 'Register', href: '/register' },
-  { label: 'Products', href: '/products' },
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Service', to: '/service' },
+  { label: 'Products', to: '/products' },
+  { label: 'Contact', to: '/contact' },
+  { label: 'Register', to: '/register' },
+  { label: 'AI Chat', to: '/ai' },
 ]
 
-export default function Navbar({ onNavigate, activePath }) {
+export default function Navbar() {
   return (
     <header className="student-navbar">
-      <a className="student-navbar-brand" href="/register" onClick={(event) => onNavigate(event, '/register')}>Workspace</a>
+      <NavLink className="student-navbar-brand" to="/">Workspace</NavLink>
       <nav className="student-navbar-links" aria-label="Main navigation">
-        {links.map(({ label, href }) => (
-          <a
-            className={activePath === href ? 'active' : ''}
-            href={href}
-            key={href}
-            onClick={(event) => onNavigate(event, href)}
+        {links.map(({ label, to }) => (
+          <NavLink
+            className={({ isActive }) => (isActive ? 'active' : '')}
+            end={to === '/'}
+            key={to}
+            to={to}
           >
             {label}
-          </a>
+          </NavLink>
         ))}
       </nav>
     </header>

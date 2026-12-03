@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import { Link } from 'react-router-dom'
 
 const productsUrl = 'https://fakestoreapi.com/products'
 
-export default function Products({ productId, onNavigate }) {
+export default function Products({ productId }) {
   const [products, setProducts] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -21,9 +22,9 @@ export default function Products({ productId, onNavigate }) {
   return (
     <section className="products-page">
       {productId && (
-        <a className="back-link" href="/products" onClick={(event) => onNavigate(event, '/products')}>
+        <Link className="back-link" to="/products">
           Back to products
-        </a>
+        </Link>
       )}
       <h1>{productId ? `Product ${productId}` : 'Products'}</h1>
       {error && <p className="page-error" role="alert">{error}</p>}
@@ -39,10 +40,10 @@ export default function Products({ productId, onNavigate }) {
                 <p>{product.description}</p>
               </>
             ) : (
-              <a href={`/products/${product.id}`} onClick={(event) => onNavigate(event, `/products/${product.id}`)}>
+              <Link to={`/products/${product.id}`}>
                 <img src={product.image} alt={product.title} />
                 <h2>{product.title}</h2>
-              </a>
+              </Link>
             )}
             <strong>${product.price.toFixed(2)}</strong>
           </li>
